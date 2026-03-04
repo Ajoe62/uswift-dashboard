@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { StarIcon, UserCircleIcon } from "@heroicons/react/24/solid";
 
 type Props = {
@@ -29,11 +30,26 @@ const TestimonialCard = React.memo(function TestimonialCard({
     <article className="bg-white rounded-lg shadow p-5 border border-gray-100 card-magic">
       <div className="flex items-start gap-4">
         {avatar ? (
-          <img
-            src={avatar}
-            alt={`${name} avatar`}
-            className="w-12 h-12 rounded-full object-cover"
-          />
+          avatar.endsWith(".svg") ? (
+            <img
+              src={avatar}
+              alt={`${name} avatar`}
+              className="h-12 w-12 rounded-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <div className="relative h-12 w-12 overflow-hidden rounded-full bg-gray-100">
+              <Image
+                src={avatar}
+                alt={`${name} avatar`}
+                fill
+                sizes="48px"
+                loading="lazy"
+                className="object-cover"
+              />
+            </div>
+          )
         ) : (
           <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
             <UserCircleIcon className="h-10 w-10" aria-hidden />

@@ -35,9 +35,12 @@ const loadTestimonials = () => import('../data/testimonials.json')
 export default function Testimonials(): React.ReactElement {
   const [testimonials, setTestimonials] = React.useState<Testimonial[]>([])
   const [isVisible, setIsVisible] = React.useState(false)
+  const [hasLoaded, setHasLoaded] = React.useState(false)
   const sectionRef = React.useRef<HTMLElement>(null)
 
   React.useEffect(() => {
+    if (hasLoaded) return
+
     // Intersection Observer for lazy loading
     const observer = new IntersectionObserver(
       (entries) => {
@@ -46,10 +49,11 @@ export default function Testimonials(): React.ReactElement {
           // Load testimonials data only when section is visible
           loadTestimonials().then((data) => {
             setTestimonials((data.default || data) as Testimonial[])
+            setHasLoaded(true)
           })
         }
       },
-      { rootMargin: '100px' } // Load 100px before section comes into view
+      { rootMargin: '220px' } // Start loading earlier to avoid visible pop-in while scrolling
     )
 
     if (sectionRef.current) {
@@ -57,7 +61,7 @@ export default function Testimonials(): React.ReactElement {
     }
 
     return () => observer.disconnect()
-  }, [isVisible])
+  }, [isVisible, hasLoaded])
 
   return (
     <section ref={sectionRef} className="py-10 sm:py-16 px-4 sm:px-6 bg-gray-50">

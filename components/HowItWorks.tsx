@@ -1,36 +1,65 @@
+"use client";
+
+import { useState } from "react";
+
 export default function HowItWorks() {
-  // Replace this with your real YouTube video id (e.g. 'dQw4w9WgXcQ')
-  const YOUTUBE_ID = '44a4a6EOIiE';
+  const YOUTUBE_ID = "44a4a6EOIiE";
+  const [isPlayerLoaded, setIsPlayerLoaded] = useState(false);
 
   return (
-    <section className="py-10 sm:py-16 px-4 bg-white text-black" data-animate="reveal" aria-labelledby="howitworks-heading"> {/* Changed: py-10 for mobile, sm:py-16 for larger screens */}
-      <div className="max-w-2xl sm:max-w-4xl mx-auto"> {/* Changed: max-w-2xl for mobile, sm:max-w-4xl for larger screens */}
-        <h2 id="howitworks-heading" className="text-2xl sm:text-3xl font-bold mb-4 text-uswift-navy" data-animate="reveal"> {/* Changed: text-2xl for mobile, sm:text-3xl for larger screens */}
+    <section className="bg-white px-4 py-10 text-black sm:py-16" data-animate="reveal" aria-labelledby="howitworks-heading">
+      <div className="mx-auto max-w-2xl sm:max-w-4xl">
+        <h2 id="howitworks-heading" className="mb-4 text-2xl font-bold text-uswift-navy sm:text-3xl" data-animate="reveal">
           How it works
         </h2>
-        <p className="mb-4 sm:mb-6 text-sm sm:text-base text-gray-700" data-animate="reveal"> {/* Changed: text-sm for mobile, sm:text-base for larger screens; mb-4 for mobile, sm:mb-6 for larger screens */}
+        <p className="mb-4 text-sm text-gray-700 sm:mb-6 sm:text-base" data-animate="reveal">
           Watch a short demo showing how the Uswift browser extension can save time by auto-applying and managing your applications.
         </p>
 
-        {/* Video card: reveal + subtle parallax */}
         <div
-          className="aspect-video bg-gray-800 rounded shadow-lg overflow-hidden" // Changed: aspect-video for better mobile scaling
+          className="relative aspect-video overflow-hidden rounded-xl border border-gray-200 bg-gray-900 shadow-lg"
           data-animate="reveal"
-          data-parallax
           role="region"
           aria-label="Demo video"
         >
-          <div className="relative w-full h-full">
+          {isPlayerLoaded ? (
             <iframe
-              className="absolute inset-0 w-full h-full"
-              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0&modestbranding=1`}
+              className="absolute inset-0 h-full w-full"
+              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
               title="Uswift demo"
+              loading="eager"
               frameBorder="0"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
-          </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setIsPlayerLoaded(true)}
+              className="group relative h-full w-full text-left focus:outline-none focus:ring-2 focus:ring-blue-400/60"
+              aria-label="Play demo video"
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${YOUTUBE_ID}/hqdefault.jpg`}
+                alt="Uswift demo video thumbnail"
+                className="h-full w-full object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+                loading="eager"
+                decoding="async"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-red-600 text-white shadow-lg transition-transform duration-200 group-hover:scale-105">
+                  <svg viewBox="0 0 24 24" className="h-8 w-8" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </div>
+              <div className="absolute bottom-3 left-3 rounded bg-black/60 px-2 py-1 text-xs text-white">
+                Click to play demo
+              </div>
+            </button>
+          )}
         </div>
       </div>
     </section>
